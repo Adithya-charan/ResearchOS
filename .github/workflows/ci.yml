@@ -67,7 +67,7 @@ jobs:
         run: npm run build
       - name: Bundle size report
         run: du -sk dist dist/assets && ls -lS dist/assets | head -12
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: frontend-dist
           path: frontend/dist
@@ -104,7 +104,7 @@ jobs:
           PW_CHANNEL: ""
           PW_PYTHON: python
         run: npx playwright test full-flow a11y keyboard
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: failure()
         with:
           name: playwright-report
